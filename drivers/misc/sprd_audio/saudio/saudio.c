@@ -899,7 +899,7 @@ static struct snd_pcm_ops snd_card_saudio_capture_ops = {
 	.mmap = saudio_snd_mmap,
 };
 
-void saudio_pcm_lib_preallocate_free_for_all(struct snd_pcm *pcm)
+static void saudio_pcm_lib_preallocate_free_for_all(struct snd_pcm *pcm)
 {
 	struct snd_pcm_substream *substream;
 	int stream;
@@ -921,7 +921,7 @@ void saudio_pcm_lib_preallocate_free_for_all(struct snd_pcm *pcm)
 		}
 }
 
-int saudio_pcm_lib_preallocate_pages_for_all(struct snd_pcm *pcm,
+static int saudio_pcm_lib_preallocate_pages_for_all(struct snd_pcm *pcm,
 					     int type, void *data,
 					     size_t size, size_t max)
 {
@@ -998,7 +998,7 @@ static int  snd_card_saudio_pcm(struct snd_saudio *saudio, int device,
 	pcm->private_free = saudio_pcm_lib_preallocate_free_for_all;
 	err = saudio_pcm_lib_preallocate_pages_for_all(
 		pcm, SNDRV_DMA_TYPE_CONTINUOUS,
-		snd_dma_continuous_data(GFP_KERNEL),
+		NULL,
 		MAX_BUFFER_SIZE, MAX_BUFFER_SIZE);
 	if (err) {
 		pr_err("saudio:%s: prealloc pages error\n", __func__);
@@ -1697,7 +1697,7 @@ static int snd_saudio_probe(struct platform_device *devptr)
 	return 0;
 }
 
-static int snd_saudio_remove(struct platform_device *devptr)
+static void snd_saudio_remove(struct platform_device *devptr)
 {
 	struct snd_saudio *saudio = platform_get_drvdata(devptr);
 
@@ -1719,7 +1719,6 @@ static int snd_saudio_remove(struct platform_device *devptr)
 		kfree(saudio);
 	}
 
-	return 0;
 }
 
 #ifdef CONFIG_OF
