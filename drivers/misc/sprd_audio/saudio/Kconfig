@@ -1,0 +1,8 @@
+config SPRD_SAUDIO
+	tristate "Spreadtrum saudio modem voice PCM interface"
+	depends on SND
+	select SND_PCM
+	help
+	  Raw ALSA PCM interface to the cellular modem voice stream on
+	  Unisoc LTE/5G platforms (UDX710). Voice playback/capture over
+	  sipc sblock shared-memory channels, independent of the audio DSP.

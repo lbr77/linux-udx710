@@ -75,6 +75,29 @@
 #include "udx710-sy108-firmware.dtsi"
 /* Retained firmware diagnostics and data interfaces. */
 / {
+	saudio_lte {
+		compatible = "sprd,saudio";
+		sprd,saudio-dst-id = <5>;
+		sprd,ctrl_channel = <10>;
+		sprd,playback_channel = <11 131 132>;
+		sprd,capture_channel = <12>;
+		sprd,monitor_channel = <13>;
+		sprd,device = <3>;
+		sprd,saudio-names = "saudiolte";
+		status = "okay";
+	};
+	saudio_voip {
+		compatible = "sprd,saudio";
+		sprd,saudio-dst-id = <5>;
+		sprd,ctrl_channel = <14>;
+		sprd,playback_channel = <15 151>;
+		sprd,capture_channel = <16>;
+		sprd,monitor_channel = <17>;
+		sprd,device = <2>;
+		sprd,saudio-names = "saudiovoip";
+		status = "okay";
+	};
+
 	audio-sipc {
 		compatible = "sprd,audio_sipc";
 		sprd,mailbox-core = <0x5>;

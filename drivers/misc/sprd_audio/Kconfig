@@ -1,0 +1,1 @@
+source "drivers/misc/sprd_audio/saudio/Kconfig"
